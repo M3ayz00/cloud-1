@@ -1,0 +1,5 @@
+- name: Copy mariadb service files
+  copy:
+    src: "{{ playbook_dir }}/../docker/mariadb/"
+    dest: /opt/cloud1/mariadb/
+    mode: preserve

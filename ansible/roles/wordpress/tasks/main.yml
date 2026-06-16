@@ -1,0 +1,5 @@
+- name: Copy wordpress service files
+  copy:
+    src: "{{ playbook_dir }}/../docker/wordpress/"
+    dest: /opt/cloud1/wordpress/
+    mode: preserve

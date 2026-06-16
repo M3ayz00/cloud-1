@@ -1,0 +1,5 @@
+- name: Copy adminer service files
+  copy:
+    src: "{{ playbook_dir }}/../docker/adminer/"
+    dest: /opt/cloud1/adminer/
+    mode: preserve

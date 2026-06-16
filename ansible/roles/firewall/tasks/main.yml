@@ -1,0 +1,26 @@
+- name: Allow SSH
+  ufw:
+    rule: allow
+    port: "22"
+    proto: tcp
+
+- name: Allow HTTP
+  ufw:
+    rule: allow
+    port: "80"
+    proto: tcp
+
+- name: Allow HTTPS
+  ufw:
+    rule: allow
+    port: "443"
+    proto: tcp
+
+- name: Deny all other inbound traffic
+  ufw:
+    default: deny
+    direction: incoming
+
+- name: Enable firewall
+  ufw:
+    state: enabled

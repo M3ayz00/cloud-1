@@ -1,0 +1,27 @@
+- name: Copy docker-compose.yml
+  copy:
+    src: "{{ playbook_dir }}/../docker/docker-compose.yml"
+    dest: /opt/cloud1/docker-compose.yml
+    mode: "0644"
+
+- name: Deploy .env file
+  template:
+    src: env.j2
+    dest: /opt/cloud1/.env
+    mode: "0600"
+
+- name: Build Docker images
+  command: docker compose build
+  args:
+    chdir: /opt/cloud1
+
+- name: Start containers
+  command: docker compose up -d
+  args:
+    chdir: /opt/cloud1
+
+- name: Wait for nginx to respond on port 443
+  wait_for:
+    host: 127.0.0.1
+    port: 443
+    timeout: 180
